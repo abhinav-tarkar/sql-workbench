@@ -1,5 +1,7 @@
 # SQL Workbench: Indian payments data
 
+[![Live](https://img.shields.io/badge/Results_page-open-c6ff3d?style=flat-square&logo=githubpages&logoColor=black)](https://abhinavspambox.github.io/sql/) ![Python](https://img.shields.io/badge/Python-3-3776AB?style=flat-square&logo=python&logoColor=white) ![No dependencies](https://img.shields.io/badge/dependencies-none-success?style=flat-square) ![SQLite](https://img.shields.io/badge/SQLite-built--in-003B57?style=flat-square&logo=sqlite&logoColor=white) [![License: MIT](https://img.shields.io/badge/license-MIT-blue?style=flat-square)](LICENSE)
+
 Learn and practise SQL on real Indian card and UPI numbers. Four small tables, six worked examples and eight exercises with answers, covering joins, CTEs and window functions. Runs on SQLite with nothing to install.
 
 [Portfolio](https://abhinavspambox.github.io/) · [Results page](https://abhinavspambox.github.io/sql/) · [Dataset](https://github.com/abhinavspambox/india-payments-data)
@@ -8,10 +10,18 @@ Learn and practise SQL on real Indian card and UPI numbers. Four small tables, s
 
 ## Quick start
 
+You need [Python 3](https://www.python.org/downloads/). SQLite comes built into Python, so there is nothing else to install.
+
 ```bash
-python run.py                  # builds portfolio.db and runs the worked examples
-python run.py solutions.sql    # runs the exercise answers
+git clone https://github.com/abhinavspambox/sql-workbench.git
+cd sql-workbench
+python3 run.py                  # builds portfolio.db and runs the worked examples
+python3 run.py solutions.sql    # runs the exercise answers
 ```
+
+On Windows, use `python` instead of `python3`.
+
+**Write your own queries:** put them in a new `.sql` file and run `python3 run.py my_queries.sql`, or open `portfolio.db` in a SQL tool (below) and type them there.
 
 Then open `portfolio.db` in [DB Browser for SQLite](https://sqlitebrowser.org/) or any SQL tool.
 
