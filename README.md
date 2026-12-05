@@ -1,6 +1,6 @@
 # SQL Workbench: Indian payments data
 
-[![Live](https://img.shields.io/badge/Results_page-open-c6ff3d?style=flat-square&logo=githubpages&logoColor=black)](https://abhinavspambox.github.io/sql/) ![Python](https://img.shields.io/badge/Python-3-3776AB?style=flat-square&logo=python&logoColor=white) ![No dependencies](https://img.shields.io/badge/dependencies-none-success?style=flat-square) ![SQLite](https://img.shields.io/badge/SQLite-built--in-003B57?style=flat-square&logo=sqlite&logoColor=white) [![License: MIT](https://img.shields.io/badge/license-MIT-blue?style=flat-square)](LICENSE)
+[![Live](https://img.shields.io/badge/Results_page-open-c6ff3d?style=flat-square&logo=github&logoColor=black)](https://abhinavspambox.github.io/sql/) ![Python](https://img.shields.io/badge/Python-3-3776AB?style=flat-square&logo=python&logoColor=white) ![No dependencies](https://img.shields.io/badge/dependencies-none-success?style=flat-square) ![SQLite](https://img.shields.io/badge/SQLite-built--in-003B57?style=flat-square&logo=sqlite&logoColor=white) [![License: MIT](https://img.shields.io/badge/license-MIT-blue?style=flat-square)](LICENSE)
 
 Learn and practise SQL on real Indian card and UPI numbers. Four small tables, six worked examples and eight exercises with answers, covering joins, CTEs and window functions. Runs on SQLite with nothing to install.
 
