@@ -1,10 +1,10 @@
 # SQL Workbench: Indian payments data
 
-[![Live](https://img.shields.io/badge/Results_page-open-c6ff3d?style=flat-square&logo=github&logoColor=black)](https://abhinavspambox.github.io/sql/) ![Python](https://img.shields.io/badge/Python-3-3776AB?style=flat-square&logo=python&logoColor=white) ![No dependencies](https://img.shields.io/badge/dependencies-none-success?style=flat-square) ![SQLite](https://img.shields.io/badge/SQLite-built--in-003B57?style=flat-square&logo=sqlite&logoColor=white) [![License: MIT](https://img.shields.io/badge/license-MIT-blue?style=flat-square)](LICENSE)
+[![Live](https://img.shields.io/badge/Results_page-open-c6ff3d?style=flat-square&logo=github&logoColor=black)](https://abhinav-tarkar.github.io/sql/) ![Python](https://img.shields.io/badge/Python-3-3776AB?style=flat-square&logo=python&logoColor=white) ![No dependencies](https://img.shields.io/badge/dependencies-none-success?style=flat-square) ![SQLite](https://img.shields.io/badge/SQLite-built--in-003B57?style=flat-square&logo=sqlite&logoColor=white) [![License: MIT](https://img.shields.io/badge/license-MIT-blue?style=flat-square)](LICENSE)
 
 Learn and practise SQL on real Indian card and UPI numbers. Four small tables, six worked examples and eight exercises with answers, covering joins, CTEs and window functions. Runs on SQLite with nothing to install.
 
-[Portfolio](https://abhinavspambox.github.io/) · [Results page](https://abhinavspambox.github.io/sql/) · [Dataset](https://github.com/abhinavspambox/india-payments-data)
+[Portfolio](https://abhinav-tarkar.github.io/) · [Results page](https://abhinav-tarkar.github.io/sql/) · [Dataset](https://github.com/abhinav-tarkar/india-payments-data)
 
 ![Queries and results](docs/screenshot.png)
 
@@ -13,7 +13,7 @@ Learn and practise SQL on real Indian card and UPI numbers. Four small tables, s
 You need [Python 3](https://www.python.org/downloads/). SQLite comes built into Python, so there is nothing else to install.
 
 ```bash
-git clone https://github.com/abhinavspambox/sql-workbench.git
+git clone https://github.com/abhinav-tarkar/sql-workbench.git
 cd sql-workbench
 python3 run.py                  # builds portfolio.db and runs the worked examples
 python3 run.py solutions.sql    # runs the exercise answers
@@ -55,4 +55,4 @@ Spend per card with month-on-month change · net cards added · months where the
 
 ---
 
-Part of [Abhinav Kumar Tarkar's product portfolio](https://abhinavspambox.github.io/). Figures are compiled from public RBI and NPCI releases as reported in the press; every row links to its source. Product proposals are my own and do not reflect any employer's plans.
+Part of [Abhinav Kumar Tarkar's product portfolio](https://abhinav-tarkar.github.io/). Figures are compiled from public RBI and NPCI releases as reported in the press; every row links to its source. Product proposals are my own and do not reflect any employer's plans.
