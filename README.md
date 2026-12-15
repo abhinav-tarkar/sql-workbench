@@ -31,7 +31,7 @@ Then open `portfolio.db` in [DB Browser for SQLite](https://sqlitebrowser.org/) 
 | --- | --- | --- |
 | `card_monthly` | Jan–Sep 2026 | Credit cards outstanding (millions) and spend (₹ lakh crore) |
 | `issuer_apr2026` | 3 issuers | Spend, cards and YoY spend growth, April 2026 |
-| `upi_monthly` | Jan–Oct 2026 | UPI volume (billions) and value (₹ lakh crore) |
+| `upi_monthly` | Jan–Nov 2026 | UPI volume (billions) and value (₹ lakh crore) |
 | `ombudsman_fy25` | 5 categories | Share of RBI Ombudsman complaints, FY25 |
 
 Units: 1 lakh crore = ₹10¹², 1 crore = ₹10⁷.
