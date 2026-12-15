@@ -29,7 +29,7 @@ Then open `portfolio.db` in [DB Browser for SQLite](https://sqlitebrowser.org/) 
 
 | Table | Rows | What it holds |
 | --- | --- | --- |
-| `card_monthly` | Jan–Sep 2026 | Credit cards outstanding (millions) and spend (₹ lakh crore) |
+| `card_monthly` | Jan–Oct 2026 | Credit cards outstanding (millions) and spend (₹ lakh crore) |
 | `issuer_apr2026` | 3 issuers | Spend, cards and YoY spend growth, April 2026 |
 | `upi_monthly` | Jan–Nov 2026 | UPI volume (billions) and value (₹ lakh crore) |
 | `ombudsman_fy25` | 5 categories | Share of RBI Ombudsman complaints, FY25 |
@@ -41,7 +41,7 @@ Units: 1 lakh crore = ₹10¹², 1 crore = ₹10⁷.
 Try each one before opening `solutions.sql`.
 
 1. List the months where UPI processed more than 23 billion transactions.
-2. What was the average monthly credit card spend from January to September 2026?
+2. What was the average monthly credit card spend from January to October 2026?
 3. Which month had the highest spend per card?
 4. Calculate month-on-month growth in UPI volume. *(Hint: `LAG`)*
 5. Join the UPI and card tables. In which months did UPI move more than 14.5× the value of card spend?
