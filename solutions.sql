@@ -4,7 +4,7 @@ FROM upi_monthly
 WHERE upi_volume_bn > 23
 ORDER BY month;
 
--- Q2. E2 · Average monthly credit card spend, Jan-Sep 2026 (Rs lakh crore)
+-- Q2. E2 · Average monthly credit card spend, Jan-Oct 2026 (Rs lakh crore)
 SELECT ROUND(AVG(spend_inr_lakh_cr), 2) AS avg_monthly_spend_lakh_cr
 FROM card_monthly;
 
