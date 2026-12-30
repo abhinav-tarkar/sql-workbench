@@ -4,9 +4,12 @@
 
 Learn and practise SQL on real Indian card and UPI numbers. Four small tables, six worked examples and eight exercises with answers, covering joins, CTEs and window functions. Runs on SQLite with nothing to install.
 
-[Portfolio](https://abhinav-tarkar.github.io/) · [Results page](https://abhinav-tarkar.github.io/sql/) · [Dataset](https://github.com/abhinav-tarkar/india-payments-data)
+[Portfolio](https://abhinav-tarkar.github.io/) · [Live lab](https://abhinav-tarkar.github.io/sql/) · [Dataset](https://github.com/abhinav-tarkar/india-payments-data)
 
 ![Queries and results](docs/screenshot.png)
+
+
+**[Open the live lab](https://abhinav-tarkar.github.io/sql/):** run and change every query in your browser, and let the eight exercises check your answer. Its source is `page/`; `python build_page.py` refreshes its data. The website holds an identical copy, so change it here first.
 
 ## Quick start
 
