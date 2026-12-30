@@ -25,6 +25,8 @@ On Windows, use `python` instead of `python3`.
 
 Then open `portfolio.db` in [DB Browser for SQLite](https://sqlitebrowser.org/) or any SQL tool.
 
+> **The CSV files here are copies.** They come from [india-payments-data](https://github.com/abhinav-tarkar/india-payments-data), the one place to change a number. A check fails if a copy is edited by hand, and every Monday a pull request brings in new rows.
+
 ## Tables
 
 | Table | Rows | What it holds |
