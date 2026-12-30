@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- The source of this page is github.com/abhinav-tarkar/sql-workbench, folder page/. The website holds an identical copy. -->
+<title>SQL Workbench: query India's payments data in your browser</title>
+<meta name="description" content="Run and edit SQL on RBI and NPCI payments data, live in the browser. Six worked queries with window functions and CTEs, and eight exercises that check your answer.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="SQL Workbench">
+<meta property="og:description" content="Run and edit SQL on RBI and NPCI payments data, live in the browser. Eight exercises check your answer.">
+<meta property="og:url" content="https://abhinav-tarkar.github.io/sql/">
+<link rel="canonical" href="https://abhinav-tarkar.github.io/sql/">
+<meta name="theme-color" content="#e3edf9" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0d1d38" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230d1d38'/%3E%3Cpath d='M12 18l14 14-14 14M32 48h22' fill='none' stroke='%23ff9ed2' stroke-width='7'/%3E%3C/svg%3E">
+<script>try{const t=localStorage.getItem("theme");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="preload" href="fonts/commit-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face {font-family:'Commit Mono';font-style:normal;font-display:swap;font-weight:400;src:url(fonts/commit-mono-latin-400-normal.woff2) format("woff2");unicode-range:U+0, U+D, U+20-7E, U+A0-FF, U+131, U+152-153, U+2C6, U+2DA, U+2DC, U+300-301, U+308, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2032-2033, U+2039-203A, U+2044, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face {font-family:'Commit Mono';font-style:normal;font-display:swap;font-weight:700;src:url(fonts/commit-mono-latin-700-normal.woff2) format("woff2");unicode-range:U+0, U+D, U+20-7E, U+A0-FF, U+131, U+152-153, U+2C6, U+2DA, U+2DC, U+300-301, U+308, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2032-2033, U+2039-203A, U+2044, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+:root{color-scheme:light;--bg:#e3edf9;--pane:#fbfdff;--ink:#0d2140;--soft:#48607f;--line:#b3c7df;--sel:#cfe0f4;--kw:#a80f64;--fn:#1f49bd;--st:#18693a;--nu:#924300;--run:#a80f64;--on:#fff;--bad:#b3261e}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0d1d38;--pane:#132747;--ink:#e6effb;--soft:#9fb5d1;--line:#2f4a72;--sel:#21406d;--kw:#ff9ed2;--fn:#9dbdff;--st:#8fe0ae;--nu:#ffbf80;--run:#ff9ed2;--on:#0d1d38;--bad:#ff9c94}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0d1d38;--pane:#132747;--ink:#e6effb;--soft:#9fb5d1;--line:#2f4a72;--sel:#21406d;--kw:#ff9ed2;--fn:#9dbdff;--st:#8fe0ae;--nu:#ffbf80;--run:#ff9ed2;--on:#0d1d38;--bad:#ff9c94}
+*{box-sizing:border-box}[hidden]{display:none!important}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 15.5px/1.6 "Commit Mono",ui-monospace,Menlo,Consolas,monospace;font-variant-ligatures:none}
+h1,h2,p,ol,ul{margin:0}h1{font-size:clamp(1.5rem,3.4vw,2.2rem);line-height:1.2;letter-spacing:-.04em;font-weight:700}h2{font-size:1rem;font-weight:700}
+a{color:var(--fn);text-underline-offset:4px}button,select,textarea{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none}:focus-visible{outline:3px solid var(--fn);outline-offset:-1px}
+.w{max-width:1280px;margin:0 auto;padding-inline:max(16px,env(safe-area-inset-left))}
+nav{display:flex;flex-wrap:wrap;gap:0 24px;font-size:15px}nav>*{min-height:52px;display:inline-flex;align-items:center;color:inherit;text-decoration:none}nav a:hover{text-decoration:underline}.theme{margin-left:auto;text-decoration:underline;text-underline-offset:4px;padding:0}
+header{padding:18px 0 24px;display:grid;gap:10px}header p{color:var(--soft);max-width:78ch}
+.lab{display:grid;grid-template-columns:280px minmax(0,1fr);border:1px solid var(--line);background:var(--pane);position:relative;overflow:hidden}
+.files{border-right:1px solid var(--line);padding:14px 0;font-size:14.5px}.files h2{padding:4px 16px 8px}.files h2+ol{margin-bottom:16px}.files ol{list-style:none;padding:0}.files button{display:grid;grid-template-columns:2.4em 1fr;width:100%;text-align:left;padding:8px 16px;line-height:1.4;min-height:44px;align-items:center}.files button:hover{background:color-mix(in srgb,var(--sel) 45%,transparent)}.files [aria-current=true]{background:var(--sel);font-weight:700}.files .k{color:var(--soft);font-weight:400}.files .ok .k{color:var(--st);font-weight:700}
+.pick{display:none}
+.main{min-width:0;display:grid;align-content:start}
+.ask{padding:14px 18px;border-bottom:1px solid var(--line);font-weight:700;display:flex;gap:16px;justify-content:space-between;align-items:center}.ask button{font-weight:400;min-height:44px;white-space:nowrap;text-decoration:underline;text-underline-offset:4px;color:var(--fn);padding:0}
+.ed{position:relative;display:grid;overflow:auto;max-height:440px;min-height:180px}.ed pre,.ed textarea{grid-area:1/1;margin:0;padding:18px;font:inherit;line-height:1.65;white-space:pre;tab-size:2;min-width:100%;width:max-content;border:0;letter-spacing:0}
+.ed textarea{width:100%;height:100%;color:transparent;caret-color:var(--ink);background:none;resize:none;outline:none;overflow:hidden;z-index:1}.ed:focus-within{box-shadow:inset 0 0 0 3px var(--fn)}.ed ::selection{background:color-mix(in srgb,var(--fn) 32%,transparent)}
+.kw{color:var(--kw);font-weight:700}.fn{color:var(--fn)}.st{color:var(--st)}.nu{color:var(--nu)}.cm{color:var(--soft)}
+.wipe{position:absolute;left:0;right:0;top:0;height:46px;background:linear-gradient(transparent,color-mix(in srgb,var(--run) 34%,transparent));border-bottom:3px solid var(--run);opacity:0;pointer-events:none;z-index:2}
+.go{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;padding:12px 18px;border-block:1px solid var(--line)}.go .run{background:var(--run);color:var(--on);font-weight:700;min-height:46px;padding:0 22px}.go .run:active{transform:translateY(1px)}.go .alt{min-height:46px;padding:0 4px;text-decoration:underline;text-underline-offset:4px}.go output{color:var(--soft);margin-left:auto}.go output.good{color:var(--st);font-weight:700}.go output.bad{color:var(--bad);font-weight:700}
+.out{overflow:auto;max-height:520px;min-height:200px}.out p{padding:18px;color:var(--soft)}.out .err{color:var(--bad)}table{border-collapse:collapse;min-width:100%;font-size:15px;font-variant-numeric:tabular-nums}th,td{padding:7px 18px;text-align:right;white-space:nowrap}th:first-child,td:first-child,.tx{text-align:left}th{position:sticky;top:0;background:var(--sel);font-weight:700;z-index:1}tbody tr:nth-child(even){background:color-mix(in srgb,var(--sel) 28%,transparent)}.null{color:var(--soft)}
+.schema{position:absolute;inset:0 0 0 auto;width:min(430px,100%);background:var(--bg);border-left:1px solid var(--line);z-index:5;overflow:auto;transform:translateX(101%);visibility:hidden;transition:transform .2s cubic-bezier(.2,.9,.3,1),visibility .2s;padding:0 18px 20px}.schema.open{transform:none;visibility:visible}.schema>div{display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;background:var(--bg);min-height:58px}.schema .x{min-height:44px;text-decoration:underline;text-underline-offset:4px;color:var(--fn)}
+.schema section{padding:12px 0;border-top:1px solid var(--line)}.schema dl{margin:6px 0 0;display:grid;gap:7px}.schema dt button{color:var(--fn);padding:2px 0;text-align:left}.schema dd{margin:0;color:var(--soft);font-size:14px}
+.foot{display:flex;flex-wrap:wrap;gap:4px 30px;padding:22px 0 40px;color:var(--soft)}.foot a{min-height:44px;display:inline-flex;align-items:center}.foot p{width:100%;max-width:80ch;font-size:14.5px}
+@media(max-width:860px){.files{display:none}.pick{display:block;padding:12px 14px;border-bottom:1px solid var(--line)}.pick select{width:100%;min-height:48px;background:var(--pane);border:1px solid var(--line);padding:0 10px}.lab{grid-template-columns:minmax(0,1fr)}.ed{max-height:340px}.go output{margin:0;width:100%}.ed pre,.ed textarea{font-size:16px;padding:16px 14px}th,td{padding:7px 14px}nav{gap:0 12px;font-size:14px}body{font-size:15px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media print{nav,.go,.files,.pick,.schema,.ask button{display:none}.lab{display:block}.ed,.out{max-height:none;overflow:visible}body{background:#fff}}
+</style>
+</head>
+<body>
+<div class="w">
+<nav aria-label="Site"><a href="https://abhinav-tarkar.github.io/"><b>Abhinav Tarkar</b></a><a href="https://abhinav-tarkar.github.io/#work">All projects</a><a href="https://github.com/abhinav-tarkar/sql-workbench">Code</a><button type="button" class="theme">Dark</button></nav>
+<main>
+<header><h1>Query India's payments data</h1><p>Four small tables of RBI and NPCI figures, in a real SQLite database that runs inside this page. Change any query and run it. The exercises check your answer.</p></header>
+<div class="lab">
+<div class="files"><h2>Worked queries</h2><ol id="qs"></ol><h2>Exercises</h2><ol id="es"></ol></div>
+<div class="main">
+<label class="pick"><select id="pick" aria-label="Choose a query or an exercise"></select></label>
+<div class="ask"><span id="title">Loading the queries</span><button type="button" id="tables" aria-expanded="false" aria-controls="schema">Tables</button></div>
+<div class="ed"><pre aria-hidden="true"><code id="hl"></code></pre><textarea id="sql" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="SQL query. Press Control and Enter to run."></textarea><div class="wipe"></div></div>
+<div class="go"><button type="button" class="run" id="run">Run</button><button type="button" class="alt" id="answer" hidden>Show an answer</button><button type="button" class="alt" id="reset" hidden>Undo my changes</button><output id="msg" aria-live="polite"></output></div>
+<div class="out" id="out" tabindex="0" role="region" aria-label="Result"><p>The database is starting. It is about 1 MB, downloaded once.</p></div>
+</div>
+<aside class="schema" id="schema" aria-label="Tables"><div><h2>Tables</h2><button type="button" class="x">Close</button></div></aside>
+</div>
+</main>
+<div class="foot"><a href="https://github.com/abhinav-tarkar/sql-workbench">Run it on your own computer</a><a href="https://github.com/abhinav-tarkar/india-payments-data">Where the numbers come from</a><a href="https://abhinav-tarkar.github.io/#work">All projects</a><p>Built by Abhinav Kumar Tarkar as a portfolio project. Public data only. Nothing you type leaves this page.</p></div>
+</div>
+<noscript><p class="w">This lab needs JavaScript. The same queries and answers are on <a href="https://github.com/abhinav-tarkar/sql-workbench">GitHub</a>.</p></noscript>
+<script>
+(async()=>{
+const $=s=>document.querySelector(s),ENGINE=new URL("../datapath/vendor/",location.href).href,still=matchMedia("(prefers-reduced-motion:reduce)");
+const T=$(".theme"),D=document.documentElement,dark=()=>D.dataset.theme?D.dataset.theme==="dark":matchMedia("(prefers-color-scheme:dark)").matches,name=()=>{T.textContent=dark()?"Light":"Dark";T.setAttribute("aria-label",`Switch to ${dark()?"light":"dark"} mode`)};
+T.onclick=()=>{D.dataset.theme=dark()?"light":"dark";try{localStorage.setItem("theme",D.dataset.theme)}catch{}name()};name();
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c]);
+const KW=/^(select|from|where|order|by|as|with|on|join|left|inner|group|having|limit|and|or|not|case|when|then|else|end|over|partition|rows|unbounded|preceding|desc|asc|distinct|union|all|is|null|in|between|like)$/i;
+const paint=s=>s.replace(/(--[^\n]*)|('(?:[^']|'')*')|\b(\d+(?:\.\d+)?(?:e\d+)?)\b|\b([a-z_]\w*)\b(\s*\()?|[<>&]/gi,(m,c,q,n,w,p="")=>c?`<i class="cm">${esc(c)}</i>`:q?`<span class="st">${esc(q)}</span>`:n?`<span class="nu">${n}</span>`:w?(KW.test(w)?`<span class="kw">${w}</span>`:p?`<span class="fn">${w}</span>`:w)+p:esc(m));
+const ed=$("#sql"),hl=$("#hl"),out=$("#out"),msg=$("#msg");let lab,db,now,mine={},done=new Set;
+try{done=new Set(JSON.parse(localStorage.getItem("sql-done")||"[]"))}catch{}
+const show=()=>{hl.innerHTML=paint(ed.value)+"\n"};
+const say=(t,c="")=>{msg.textContent=t;msg.className=c};
+const all=()=>[...lab.queries.map(q=>({...q,key:"q"+q.id})),...lab.exercises.map(e=>({...e,key:"e"+e.id,task:true}))];
+const start=x=>x.task?"-- "+x.title+"\n":x.sql;
+function list(){
+  for(const[el,pre]of[["#qs","q"],["#es","e"]])$(el).innerHTML=all().filter(x=>x.key[0]===pre).map(x=>`<li><button type="button" data-k="${x.key}" class="${done.has(x.key)?"ok":""}" aria-current="${x===now||x.key===now?.key}"><span class="k">${done.has(x.key)?"✓":x.id}</span><span>${esc(x.title)}${done.has(x.key)?'<span hidden> (solved)</span>':""}</span></button></li>`).join("");
+  $("#pick").innerHTML=[["Worked queries","q"],["Exercises","e"]].map(([t,p])=>`<optgroup label="${t}">${all().filter(x=>x.key[0]===p).map(x=>`<option value="${x.key}"${x.key===now?.key?" selected":""}>${x.id}. ${esc(x.title)}${done.has(x.key)?" (solved)":""}</option>`).join("")}</optgroup>`).join("");
+}
+function open(key,run){
+  const x=all().find(a=>a.key===key)||all()[0];if(now)mine[now.key]=ed.value;now=x;ed.value=mine[x.key]??start(x);show();list();say("");
+  $("#title").textContent=x.title;$("#answer").hidden=!x.task;$("#run").textContent=x.task?"Run and check":"Run";edited();
+  if(location.hash.slice(1)!==x.key)history.replaceState(null,"","#"+x.key);
+  if(x.task&&ed.value===start(x))out.innerHTML="<p>Write a query above, then run it. Open Tables to see the columns.</p>";else if(run)go();
+}
+const edited=()=>{$("#reset").hidden=ed.value===start(now)};
+const same=(a,b,ordered)=>{const f=r=>r.map(v=>v===null?"":typeof v==="number"?Number(v.toFixed(1)):String(v)).join("\u0001"),k=x=>{const v=x.values.map(f);return ordered?v:v.sort()};return a.columns.length===b.columns.length&&JSON.stringify(k(a))===JSON.stringify(k(b))};
+function table(r){
+  const num=r.columns.map((_,i)=>r.values.some(v=>v[i]!==null)&&r.values.every(v=>v[i]===null||typeof v[i]==="number")),f=v=>v===null?'<span class="null">null</span>':typeof v==="number"?v.toLocaleString("en-IN",{maximumFractionDigits:2}):esc(v);
+  out.innerHTML=`<table><thead><tr>${r.columns.map((c,i)=>`<th class="${num[i]?"":"tx"}">${esc(c)}</th>`).join("")}</tr></thead><tbody>${r.values.slice(0,300).map(v=>`<tr>${v.map((c,i)=>`<td class="${num[i]?"":"tx"}">${f(c)}</td>`).join("")}</tr>`).join("")}</tbody></table>`;out.scrollTop=0;
+  if(!still.matches)[...out.querySelectorAll("tbody tr")].slice(0,14).forEach((tr,i)=>tr.animate([{opacity:0,transform:"translateX(-10px)"},{opacity:1,transform:"none"}],{duration:200,delay:90+i*28,fill:"backwards",easing:"ease-out"}));
+}
+function go(){
+  if(!db)return;const box=$(".ed");
+  if(!still.matches)$(".wipe").animate([{transform:"translateY(-46px)",opacity:1},{transform:`translateY(${Math.min(box.scrollHeight,box.clientHeight)-46}px)`,opacity:1,offset:.9},{transform:`translateY(${Math.min(box.scrollHeight,box.clientHeight)-46}px)`,opacity:0}],{duration:360,easing:"cubic-bezier(.4,0,.3,1)"});
+  let r;const t=performance.now();
+  try{r=db.exec(ed.value).at(-1)}catch(e){out.innerHTML=`<p class="err">${esc(e.message)}</p>`;say("SQLite could not run this","bad");return}
+  const ms=performance.now()-t;
+  if(!r){out.innerHTML="<p>The query ran and returned no rows.</p>";say(now.task?"No rows to check yet":"0 rows");return}
+  table(r);const n=`${r.values.length} row${r.values.length===1?"":"s"} in ${ms<1?"under 1":Math.round(ms)} ms`;
+  if(!now.task)return say(n);
+  if(same(r,db.exec(now.sql)[0],/order by[^)]*$/i.test(now.sql))){done.add(now.key);try{localStorage.setItem("sql-done",JSON.stringify([...done]))}catch{}list();say("Correct","good")}else say("Not the expected result yet. Check the columns, rows and order","bad");
+}
+ed.addEventListener("input",()=>{show();edited()});
+ed.addEventListener("keydown",e=>{if((e.ctrlKey||e.metaKey)&&e.key==="Enter"){e.preventDefault();go()}});
+$("#run").onclick=go;$("#reset").onclick=()=>{ed.value=start(now);show();edited();say("")};
+$("#answer").onclick=()=>{ed.value=now.sql;show();edited();say("One possible answer. Run it to see the result")};
+for(const l of["#qs","#es"])$(l).addEventListener("click",e=>{const b=e.target.closest("button");if(b){open(b.dataset.k,true);$(`[data-k="${b.dataset.k}"]`).focus()}});
+$("#pick").onchange=e=>open(e.target.value,true);
+const S=$("#schema"),B=$("#tables"),drawer=o=>{S.classList.toggle("open",o);B.setAttribute("aria-expanded",o);(o?S.querySelector(".x"):B).focus()};
+B.onclick=()=>drawer(!S.classList.contains("open"));S.querySelector(".x").onclick=()=>drawer(false);S.addEventListener("keydown",e=>{if(e.key==="Escape")drawer(false)});
+try{
+  lab=await(await fetch("lab.json")).json();
+  S.insertAdjacentHTML("beforeend",lab.tables.map(t=>`<section><h2>${t.name}</h2><p class="cm">${t.rows.length} rows</p><dl>${t.columns.map(c=>`<dt><button type="button" data-c="${c.name}" title="Put this name in the query">${c.name}</button></dt><dd>${esc(c.note||(c.type==="TEXT"?"text":"number"))}</dd>`).join("")}</dl></section>`).join(""));
+  S.addEventListener("click",e=>{const b=e.target.closest("[data-c]");if(b){ed.setRangeText(b.dataset.c,ed.selectionStart,ed.selectionEnd,"end");show();edited();drawer(false);ed.focus()}});
+  open(location.hash.slice(1)||"q1");addEventListener("hashchange",()=>open(location.hash.slice(1),true));
+  await new Promise((ok,no)=>document.head.append(Object.assign(document.createElement("script"),{src:ENGINE+"sql-wasm.js",onload:ok,onerror:no})));
+  const SQL=await initSqlJs({locateFile:f=>ENGINE+f});const d=new SQL.Database;d.run(lab.schema);
+  for(const t of lab.tables){const st=d.prepare(`INSERT INTO ${t.name} VALUES (${t.columns.map(()=>"?")})`);t.rows.forEach(r=>st.run(r));st.free()}
+  db=d;if(!now.task||ed.value!==start(now))go();else say("Ready");
+}catch(e){out.innerHTML='<p class="err">The database could not start. Reload the page, or run the queries from GitHub.</p>'}
+})();
+</script>
+</body>
+</html>
